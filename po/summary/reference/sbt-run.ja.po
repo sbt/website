@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: The Book of sbt\n"
-"POT-Creation-Date: 2026-03-08T01:34:00-05:00\n"
+"POT-Creation-Date: 2026-12-05T15:16:17-05:00\n"
 "PO-Revision-Date: 2025-10-03 01:34-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -21,18 +21,51 @@ msgid "Synopsis"
 msgstr "書式"
 
 #: src/reference/reference/sbt-run.md:7
-msgid "`sbt` \\[_query_ / \\] `run` \\[_args_\\]"
-msgstr "`sbt` [_query_ / ] `run` [_args_]"
+msgid ""
+"`sbt` \\[_query_ / \\] `run` \\[_args_\\]<br> `sbt` \\[_query_ / \\] "
+"`runMain` \\[_args_\\]<br> `sbt` \\[_query_ / \\] `fgRun` \\[_args_\\]<br> "
+"`sbt` \\[_query_ / \\] `fgRunMain` \\[_args_\\]"
+msgstr ""
 
-#: src/reference/reference/sbt-run.md:9
+#: src/reference/reference/sbt-run.md:12
 msgid "Description"
 msgstr "説明"
 
-#: src/reference/reference/sbt-run.md:12
-msgid "The `run` task provides a means for running the user program."
-msgstr "`run` タスクはユーザープログラムを実行する手段を提供する。"
+#: src/reference/reference/sbt-run.md:15
+msgid "The run family of tasks provide means for running the user program."
+msgstr "run 系のタスクはユーザープログラムを実行する手段を提供する。"
 
-#: src/reference/reference/sbt-run.md:14
+#: src/reference/reference/sbt-run.md:17
+msgid "The `run` task runs user program, by default on client-side"
+msgstr ""
+"`run` タスクはユーザープログラムを実行する。デフォルトではクライアントサイド"
+"で実行される"
+
+#: src/reference/reference/sbt-run.md:18
+msgid ""
+"The `runMain` task runs using the main class specified as the first "
+"argument, by default on client-side"
+msgstr ""
+"`runMain` タスクは第一引数で指定されたメインクラスを使って実行する。デフォル"
+"トではクライアントサイドで実行される"
+
+#: src/reference/reference/sbt-run.md:19
+msgid "The `fgRun` task runs user program on server-side"
+msgstr "`fgRun` タスクはユーザープログラムをサーバーサイドで実行する"
+
+#: src/reference/reference/sbt-run.md:20
+msgid ""
+"The `fgRunMain` task runs using the main class specified as the first "
+"argument, on server-side"
+msgstr ""
+"`fgRunMain` タスクは第一引数で指定されたメインクラスを使って、サーバーサイド"
+"で実行する"
+
+#: src/reference/reference/sbt-run.md:22
+msgid "Client-side run"
+msgstr "クライアントサイド run"
+
+#: src/reference/reference/sbt-run.md:24
 msgid ""
 "In sbt 1.x and earlier, `run` task ran the user program in the same Java "
 "virtual machine (JVM) as the sbt server. sbt 2.x implements _client-side "
@@ -41,20 +74,16 @@ msgid ""
 "program in a fresh JVM."
 msgstr ""
 "sbt 1.x 以前では、`run` タスクはユーザープログラムを sbt server と同じ Java "
-"仮想マシン (JVM) 上で実行していた。"
-"sbt 2.x では**クライアントサイド run**を実装している。"
-"`run` タスクはプログラムを含むサンドボックス環境を作成し、情報を sbtn に送り返す。"
-"ユーザープログラムは、sbtn が起動する新しい JVM 内で実行されるという仕組みだ。"
+"仮想マシン (JVM) 上で実行していた。sbt 2.x では**クライアントサイド run**を実"
+"装している。`run` タスクはプログラムを含むサンドボックス環境を作成し、情報を "
+"sbtn に送り返す。ユーザープログラムは、sbtn が起動する新しい JVM 内で実行され"
+"るという仕組みだ。"
 
-#: src/reference/reference/sbt-run.md:16
-msgid "Motivations"
-msgstr "特長"
-
-#: src/reference/reference/sbt-run.md:18
+#: src/reference/reference/sbt-run.md:26
 msgid "There are several motivations for the client-side run."
 msgstr "クライアントサイド run にはいくつかの特長がある。"
 
-#: src/reference/reference/sbt-run.md:20
+#: src/reference/reference/sbt-run.md:28
 msgid ""
 "**sys.exit support**. User code can call `sys.exit`, which normally shuts "
 "down the JVM. In sbt 1.x, we needed to trap these `sys.exit` calls to "
@@ -63,14 +92,14 @@ msgid ""
 "17 deprecated SecurityManager feature. Because client-side run runs the user "
 "program in its own JVM, it can call `sys.exit`."
 msgstr ""
-"**sys.exit のサポート**。ユーザーコードは `sys.exit` を呼び出せる。通常これは "
-"JVM をシャットダウンする。sbt 1.x では、JDK の SecurityManager を使ってこれらの "
-"`sys.exit` 呼び出しをトラップし、`run` が sbt セッションをシャットダウンするのを"
-"防ぐ必要があった。しかし JDK 17 で SecurityManager が非推奨になったため、"
-"TrapExit は sbt 1.6.0 (2021) で削除された。クライアントサイド run はユーザー"
-"プログラムを専用の JVM で実行するため、`sys.exit` を呼び出せる。"
+"**sys.exit のサポート**。ユーザーコードは `sys.exit` を呼び出せる。通常これ"
+"は JVM をシャットダウンする。sbt 1.x では、JDK の SecurityManager を使ってこ"
+"れらの `sys.exit` 呼び出しをトラップし、`run` が sbt セッションをシャットダウ"
+"ンするのを防ぐ必要があった。しかし JDK 17 で SecurityManager が非推奨になった"
+"ため、TrapExit は sbt 1.6.0 (2021) で削除された。クライアントサイド run は"
+"ユーザープログラムを専用の JVM で実行するため、`sys.exit` を呼び出せる。"
 
-#: src/reference/reference/sbt-run.md:22
+#: src/reference/reference/sbt-run.md:30
 msgid ""
 "**Isolation**. User code can also start threads, or otherwise allocate "
 "resources that can be left running after the main method returns. Running "
@@ -78,14 +107,61 @@ msgid ""
 "user code."
 msgstr ""
 "**分離**。ユーザーコードはスレッドを開始したり、main メソッドが戻った後も動作"
-"し続けるリソースを割り当てたりできる。別の JVM でユーザーコードを実行することで、"
-"sbt server とユーザーコードの間の分離が得られる。"
+"し続けるリソースを割り当てたりできる。別の JVM でユーザーコードを実行すること"
+"で、sbt server とユーザーコードの間の分離が得られる。"
 
-#: src/reference/reference/sbt-run.md:23
+#: src/reference/reference/sbt-run.md:31
 msgid ""
 "**sbt server availability**. Since the program will run outside of the sbt "
-"server, it can become available to the more requests by other clients, for "
+"server, it can become available to more requests by other clients, for "
 "example test or IDE integration."
 msgstr ""
 "**sbt server の可用性**。プログラムは sbt server の外で実行されるため、テスト"
 "や IDE 連携など、他のクライアントからのより多くのリクエストに対応できる。"
+
+#: src/reference/reference/sbt-run.md:33
+msgid "Using run from a task"
+msgstr "タスクから run を使う場合の留意点"
+
+#: src/reference/reference/sbt-run.md:35
+msgid ""
+"Tooling and plugin authors can also use the run task to delegate the task "
+"functionality to an existing CLI program. This is a useful technique "
+"described in the [Isolate plugin classpath](../recipes/plugin-isolation.md) "
+"recipe."
+msgstr ""
+"ツールやプラグインの作者は、run タスクを使ってタスクの機能を既存の CLI プログ"
+"ラムに委譲することもできる。これは[プラグイン・クラスパスの隔離](../recipes/"
+"plugin-isolation.md)レシピで解説されている便利なテクニックだ。"
+
+#: src/reference/reference/sbt-run.md:37
+msgid ""
+"Note that in sbt 2.x `run` and `runMain` return immediately with the "
+"`ClientJobParams` when `clientSide` is true, so the plugin should use "
+"`fgRun` or `fgRunMain` instead:"
+msgstr ""
+"sbt 2.x では、`clientSide` が true の場合、`run` と `runMain` は "
+"`ClientJobParams` を返してすぐに戻るため、プラグインでは代わりに `fgRun` か "
+"`fgRunMain` を使うべきだ:"
+
+#: src/reference/reference/sbt-run.md:40
+msgid "// BAD"
+msgstr ""
+
+#: src/reference/reference/sbt-run.md:43
+msgid "// does not work in sbt 2.x"
+msgstr ""
+
+#: src/reference/reference/sbt-run.md:44 src/reference/reference/sbt-run.md:51
+msgid "s\" example.ExampleApp args\""
+msgstr ""
+
+#: src/reference/reference/sbt-run.md:47
+msgid "// GOOD"
+msgstr ""
+
+#~ msgid "`sbt` \\[_query_ / \\] `run` \\[_args_\\]"
+#~ msgstr "`sbt` [_query_ / ] `run` [_args_]"
+
+#~ msgid "Motivations"
+#~ msgstr "特長"

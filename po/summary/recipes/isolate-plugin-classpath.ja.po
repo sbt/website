@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: The Book of sbt\n"
-"POT-Creation-Date: 2026-08-08T22:17:42-04:00\n"
+"POT-Creation-Date: 2026-12-05T15:07:41-05:00\n"
 "PO-Revision-Date: 2025-10-03 01:33-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -24,7 +24,8 @@ msgid ""
 "```"
 msgstr ""
 "```admonish note\n"
-"このドキュメントのレシピ・セクションは、基礎についての説明を最小限にとどめ、目標に焦点を当てている。\n"
+"このドキュメントのレシピ・セクションは、基礎についての説明を最小限にとどめ、"
+"目標に焦点を当てている。\n"
 "```"
 
 #: src/reference/recipes/plugin-isolation.md:9
@@ -36,7 +37,8 @@ msgid ""
 "I want to isolate plugin classpath, for example so I can use a Scala 2.12 "
 "app."
 msgstr ""
-"プラグインのクラスパスを隔離したい。例えば、Scala 2.12 アプリケーションを使いたい場合など。"
+"プラグインのクラスパスを隔離したい。例えば、Scala 2.12 アプリケーションを使い"
+"たい場合など。"
 
 #: src/reference/recipes/plugin-isolation.md:14
 msgid "Steps"
@@ -47,43 +49,43 @@ msgid ""
 "Start with a command-line application published to Maven Central, for "
 "example Coursier CLI, or your own application."
 msgstr ""
-"Maven Central にコマンドライン・アプリ (例えば Coursier CLI) か、"
-"独自のアプリケーションが公開されていることを前提とする。"
+"Maven Central にコマンドライン・アプリ (例えば Coursier CLI) か、独自のアプリ"
+"ケーションが公開されていることを前提とする。"
 
 #: src/reference/recipes/plugin-isolation.md:18
 msgid "Define a synthetic subproject that wraps the command-line app:"
 msgstr "コマンドライン・アプリを呼び出す合成サブプロジェクトを定義する:"
 
-#: src/reference/recipes/plugin-isolation.md:30
+#: src/reference/recipes/plugin-isolation.md:31
 msgid "\"2.12.21\""
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:31
+#: src/reference/recipes/plugin-isolation.md:32
 msgid "\"io.get-coursier\""
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:31
+#: src/reference/recipes/plugin-isolation.md:32
 msgid "\"coursier-cli\""
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:31
+#: src/reference/recipes/plugin-isolation.md:32
 msgid "\"2.1.14\""
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:32
+#: src/reference/recipes/plugin-isolation.md:33
 msgid "\"coursier.cli.Coursier\""
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:33
-msgid "// applicable to sbt 2.x only"
-msgstr "// sbt 2.x のみに適用される"
-
-#: src/reference/recipes/plugin-isolation.md:42
+#: src/reference/recipes/plugin-isolation.md:41
 msgid ""
 "Define a setting that represents the command-line argument and a dynamic "
-"task that calls `run` task on the synthetic subproject."
+"task that calls `fgRun` task on the synthetic subproject. Unlike `run`, "
+"`fgRun` always runs on the sbt server and waits for the app to exit, even "
+"under sbtn."
 msgstr ""
-"コマンドライン引数を表すセッティングと、合成サブプロジェクトの `run` タスクを呼び出す動的タスクを定義する。"
+"コマンドライン引数を表すセッティングと、合成サブプロジェクトの `fgRun` タスク"
+"を呼び出す動的タスクを定義する。`run` とは異なり、`fgRun` は sbtn 経由でも常"
+"に sbt server 上で実行され、アプリが終了するまで待つ。"
 
 #: src/reference/recipes/plugin-isolation.md:44
 msgid ""
@@ -96,6 +98,7 @@ msgid ""
 "\n"
 "object BootstrapPlugin extends AutoPlugin:\n"
 "  override lazy val requires = sbt.plugins.JvmPlugin\n"
+"  override lazy val trigger = allRequirements\n"
 "\n"
 "  object autoImport:\n"
 "    val packageBootstrap = taskKey[HashedVirtualFileRef]"
@@ -113,8 +116,6 @@ msgid ""
 "      libraryDependencies += \"io.get-coursier\" %% \"coursier-cli\" % "
 "\"2.1.14\",\n"
 "      Compile / run / mainClass := Some(\"coursier.cli.Coursier\"),\n"
-"      // applicable to sbt 2.x only\n"
-"      clientSide := false,\n"
 "    )\n"
 "\n"
 "  override lazy val extraProjects = Vector(bootstrapCs)\n"
@@ -143,7 +144,7 @@ msgid ""
 "        val outVf: HashedVirtualFileRef = c.toVirtualFile(out.toPath())\n"
 "        IO.createDirectory(out.getParentFile())\n"
 "        // phase 3\n"
-"        (bootstrapCs / Compile / run)\n"
+"        (bootstrapCs / Compile / fgRun)\n"
 "          .toTask(args.mkString(\" \", \" \", \"\"))\n"
 "          .map(_ => outVf)\n"
 "      }).value\n"
@@ -154,30 +155,28 @@ msgid ""
 "````"
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:104
+#: src/reference/recipes/plugin-isolation.md:103
 msgid ""
 "````admonish note\n"
-"If the command-line app calls `sys.exit(1)`, you have to fork the `run`:\n"
+"If the command-line app calls `sys.exit(1)`, you have to fork the `fgRun`:\n"
 "\n"
 "```scala\n"
-"// default for sbtn\n"
-"clientSide := true,\n"
-"// for sbt --server\n"
 "Compile / run / fork := true,\n"
 "```\n"
 "````"
 msgstr ""
 "````admonish note\n"
-"コマンドライン・アプリが `sys.exit(1)` を呼び出す場合、`run` をフォークする必要がある:\n"
+"コマンドライン・アプリが `sys.exit(1)` を呼び出す場合、`fgRun` をフォークする"
+"必要がある:\n"
 "\n"
 "```scala\n"
-"// sbtn のデフォルト値\n"
-"clientSide := true,\n"
-"// sbt --server の場合\n"
 "Compile / run / fork := true,\n"
 "```\n"
 "````"
 
-#: src/reference/recipes/plugin-isolation.md:115
+#: src/reference/recipes/plugin-isolation.md:111
 msgid "Test"
 msgstr "テスト"
+
+#~ msgid "// applicable to sbt 2.x only"
+#~ msgstr "// sbt 2.x のみに適用される"
