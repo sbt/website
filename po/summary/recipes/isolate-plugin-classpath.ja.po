@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: The Book of sbt\n"
-"POT-Creation-Date: 2026-08-08T22:17:42-04:00\n"
+"POT-Creation-Date: 2026-12-05T14:36:54-05:00\n"
 "PO-Revision-Date: 2025-10-03 01:33-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -24,7 +24,8 @@ msgid ""
 "```"
 msgstr ""
 "```admonish note\n"
-"このドキュメントのレシピ・セクションは、基礎についての説明を最小限にとどめ、目標に焦点を当てている。\n"
+"このドキュメントのレシピ・セクションは、基礎についての説明を最小限にとどめ、"
+"目標に焦点を当てている。\n"
 "```"
 
 #: src/reference/recipes/plugin-isolation.md:9
@@ -36,7 +37,8 @@ msgid ""
 "I want to isolate plugin classpath, for example so I can use a Scala 2.12 "
 "app."
 msgstr ""
-"プラグインのクラスパスを隔離したい。例えば、Scala 2.12 アプリケーションを使いたい場合など。"
+"プラグインのクラスパスを隔離したい。例えば、Scala 2.12 アプリケーションを使い"
+"たい場合など。"
 
 #: src/reference/recipes/plugin-isolation.md:14
 msgid "Steps"
@@ -47,45 +49,46 @@ msgid ""
 "Start with a command-line application published to Maven Central, for "
 "example Coursier CLI, or your own application."
 msgstr ""
-"Maven Central にコマンドライン・アプリ (例えば Coursier CLI) か、"
-"独自のアプリケーションが公開されていることを前提とする。"
+"Maven Central にコマンドライン・アプリ (例えば Coursier CLI) か、独自のアプリ"
+"ケーションが公開されていることを前提とする。"
 
 #: src/reference/recipes/plugin-isolation.md:18
 msgid "Define a synthetic subproject that wraps the command-line app:"
 msgstr "コマンドライン・アプリを呼び出す合成サブプロジェクトを定義する:"
 
-#: src/reference/recipes/plugin-isolation.md:30
+#: src/reference/recipes/plugin-isolation.md:23
 msgid "\"2.12.21\""
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:31
+#: src/reference/recipes/plugin-isolation.md:24
 msgid "\"io.get-coursier\""
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:31
+#: src/reference/recipes/plugin-isolation.md:24
 msgid "\"coursier-cli\""
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:31
+#: src/reference/recipes/plugin-isolation.md:24
 msgid "\"2.1.14\""
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:32
+#: src/reference/recipes/plugin-isolation.md:25
 msgid "\"coursier.cli.Coursier\""
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:33
+#: src/reference/recipes/plugin-isolation.md:26
 msgid "// applicable to sbt 2.x only"
 msgstr "// sbt 2.x のみに適用される"
 
-#: src/reference/recipes/plugin-isolation.md:42
+#: src/reference/recipes/plugin-isolation.md:33
 msgid ""
 "Define a setting that represents the command-line argument and a dynamic "
 "task that calls `run` task on the synthetic subproject."
 msgstr ""
-"コマンドライン引数を表すセッティングと、合成サブプロジェクトの `run` タスクを呼び出す動的タスクを定義する。"
+"コマンドライン引数を表すセッティングと、合成サブプロジェクトの `run` タスクを"
+"呼び出す動的タスクを定義する。"
 
-#: src/reference/recipes/plugin-isolation.md:44
+#: src/reference/recipes/plugin-isolation.md:35
 msgid ""
 "````admonish example title=\"project/BootstrapPlugin.scala\"\n"
 "```scala\n"
@@ -96,6 +99,7 @@ msgid ""
 "\n"
 "object BootstrapPlugin extends AutoPlugin:\n"
 "  override lazy val requires = sbt.plugins.JvmPlugin\n"
+"  override lazy val trigger = allRequirements\n"
 "\n"
 "  object autoImport:\n"
 "    val packageBootstrap = taskKey[HashedVirtualFileRef]"
@@ -107,6 +111,7 @@ msgid ""
 "  end autoImport\n"
 "  import autoImport.*\n"
 "\n"
+"  // ANCHOR: bootstrapCs\n"
 "  lazy val bootstrapCs = project\n"
 "    .settings(\n"
 "      scalaVersion := \"2.12.21\",\n"
@@ -118,6 +123,7 @@ msgid ""
 "    )\n"
 "\n"
 "  override lazy val extraProjects = Vector(bootstrapCs)\n"
+"  // ANCHOR_END: bootstrapCs\n"
 "\n"
 "  override lazy val projectSettings = Vector(\n"
 "    packageBootstrapOutput := target.value / \"bootstrap\" / s\"$"
@@ -154,7 +160,7 @@ msgid ""
 "````"
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:104
+#: src/reference/recipes/plugin-isolation.md:98
 msgid ""
 "````admonish note\n"
 "If the command-line app calls `sys.exit(1)`, you have to fork the `run`:\n"
@@ -168,7 +174,8 @@ msgid ""
 "````"
 msgstr ""
 "````admonish note\n"
-"コマンドライン・アプリが `sys.exit(1)` を呼び出す場合、`run` をフォークする必要がある:\n"
+"コマンドライン・アプリが `sys.exit(1)` を呼び出す場合、`run` をフォークする必"
+"要がある:\n"
 "\n"
 "```scala\n"
 "// sbtn のデフォルト値\n"
@@ -178,6 +185,6 @@ msgstr ""
 "```\n"
 "````"
 
-#: src/reference/recipes/plugin-isolation.md:115
+#: src/reference/recipes/plugin-isolation.md:109
 msgid "Test"
 msgstr "テスト"
