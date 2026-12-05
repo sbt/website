@@ -31,33 +31,32 @@ msgid "Description"
 msgstr "描述"
 
 #: src/reference/reference/sbt-run.md:15
-#, fuzzy
-msgid "The run family of tasks provide meanss for running the user program."
-msgstr "`run` 任务提供运行用户程序的方式。"
+msgid "The run family of tasks provide means for running the user program."
+msgstr "run 系列任务提供运行用户程序的方式。"
 
 #: src/reference/reference/sbt-run.md:17
 msgid "The `run` task runs user program, by default on client-side"
-msgstr ""
+msgstr "`run` 任务运行用户程序，默认在客户端运行"
 
 #: src/reference/reference/sbt-run.md:18
 msgid ""
 "The `runMain` task runs using the main class specified as the first "
 "argument, by default on client-side"
-msgstr ""
+msgstr "`runMain` 任务使用第一个参数指定的主类运行，默认在客户端运行"
 
 #: src/reference/reference/sbt-run.md:19
 msgid "The `fgRun` task runs user program on server-side"
-msgstr ""
+msgstr "`fgRun` 任务在服务器端运行用户程序"
 
 #: src/reference/reference/sbt-run.md:20
 msgid ""
-"The `runMain` task runs using the main class specified as the first "
+"The `fgRunMain` task runs using the main class specified as the first "
 "argument, on server-side"
-msgstr ""
+msgstr "`fgRunMain` 任务使用第一个参数指定的主类，在服务器端运行"
 
 #: src/reference/reference/sbt-run.md:22
 msgid "Client-side run"
-msgstr ""
+msgstr "客户端 run"
 
 #: src/reference/reference/sbt-run.md:24
 msgid ""
@@ -102,7 +101,7 @@ msgstr ""
 #: src/reference/reference/sbt-run.md:31
 msgid ""
 "**sbt server availability**. Since the program will run outside of the sbt "
-"server, it can become available to the more requests by other clients, for "
+"server, it can become available to more requests by other clients, for "
 "example test or IDE integration."
 msgstr ""
 "**sbt server 可用性**。由于程序在 sbt server 外运行，sbt server 可更及时响应"
@@ -110,7 +109,7 @@ msgstr ""
 
 #: src/reference/reference/sbt-run.md:33
 msgid "Using run from a task"
-msgstr ""
+msgstr "从任务中使用 run"
 
 #: src/reference/reference/sbt-run.md:35
 msgid ""
@@ -119,6 +118,8 @@ msgid ""
 "described in the [Isolate plugin classpath](../recipes/plugin-isolation.md) "
 "recipe."
 msgstr ""
+"工具和插件作者也可以使用 run 任务，将任务功能委托给现有的 CLI 程序。这是[隔离"
+"插件类路径](../recipes/plugin-isolation.md)配方中介绍的一种实用技巧。"
 
 #: src/reference/reference/sbt-run.md:37
 msgid ""
@@ -126,6 +127,8 @@ msgid ""
 "`ClientJobParams` when `clientSide` is true, so the plugin should use "
 "`fgRun` or `fgRunMain` instead:"
 msgstr ""
+"请注意，在 sbt 2.x 中，当 `clientSide` 为 true 时，`run` 和 `runMain` 会立即"
+"返回 `ClientJobParams`，因此插件应改用 `fgRun` 或 `fgRunMain`："
 
 #: src/reference/reference/sbt-run.md:40
 msgid "// BAD"
@@ -135,8 +138,12 @@ msgstr ""
 msgid "// does not work in sbt 2.x"
 msgstr ""
 
-#: src/reference/reference/sbt-run.md:44 src/reference/reference/sbt-run.md:50
+#: src/reference/reference/sbt-run.md:44 src/reference/reference/sbt-run.md:51
 msgid "s\" example.ExampleApp args\""
+msgstr ""
+
+#: src/reference/reference/sbt-run.md:48
+msgid "// GOOD"
 msgstr ""
 
 #~ msgid "`sbt` \\[_query_ / \\] `run` \\[_args_\\]"

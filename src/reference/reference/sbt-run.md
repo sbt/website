@@ -45,6 +45,7 @@ somethingTask := Def.uncached {
   }).value
 }
 
+// GOOD
 somethingTask := Def.uncached {
   (Def.taskDyn {
     (foo / Compile / fgRunMain).toTask(s" example.ExampleApp args")

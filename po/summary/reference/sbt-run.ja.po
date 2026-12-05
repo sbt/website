@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: The Book of sbt\n"
-"POT-Creation-Date: 2026-12-05T15:07:41-05:00\n"
+"POT-Creation-Date: 2026-12-05T15:16:17-05:00\n"
 "PO-Revision-Date: 2025-10-03 01:34-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -32,33 +32,38 @@ msgid "Description"
 msgstr "説明"
 
 #: src/reference/reference/sbt-run.md:15
-#, fuzzy
-msgid "The run family of tasks provide meanss for running the user program."
-msgstr "`run` タスクはユーザープログラムを実行する手段を提供する。"
+msgid "The run family of tasks provide means for running the user program."
+msgstr "run 系のタスクはユーザープログラムを実行する手段を提供する。"
 
 #: src/reference/reference/sbt-run.md:17
 msgid "The `run` task runs user program, by default on client-side"
 msgstr ""
+"`run` タスクはユーザープログラムを実行する。デフォルトではクライアントサイド"
+"で実行される"
 
 #: src/reference/reference/sbt-run.md:18
 msgid ""
 "The `runMain` task runs using the main class specified as the first "
 "argument, by default on client-side"
 msgstr ""
+"`runMain` タスクは第一引数で指定されたメインクラスを使って実行する。デフォル"
+"トではクライアントサイドで実行される"
 
 #: src/reference/reference/sbt-run.md:19
 msgid "The `fgRun` task runs user program on server-side"
-msgstr ""
+msgstr "`fgRun` タスクはユーザープログラムをサーバーサイドで実行する"
 
 #: src/reference/reference/sbt-run.md:20
 msgid ""
-"The `runMain` task runs using the main class specified as the first "
+"The `fgRunMain` task runs using the main class specified as the first "
 "argument, on server-side"
 msgstr ""
+"`fgRunMain` タスクは第一引数で指定されたメインクラスを使って、サーバーサイド"
+"で実行する"
 
 #: src/reference/reference/sbt-run.md:22
 msgid "Client-side run"
-msgstr ""
+msgstr "クライアントサイド run"
 
 #: src/reference/reference/sbt-run.md:24
 msgid ""
@@ -108,7 +113,7 @@ msgstr ""
 #: src/reference/reference/sbt-run.md:31
 msgid ""
 "**sbt server availability**. Since the program will run outside of the sbt "
-"server, it can become available to the more requests by other clients, for "
+"server, it can become available to more requests by other clients, for "
 "example test or IDE integration."
 msgstr ""
 "**sbt server の可用性**。プログラムは sbt server の外で実行されるため、テスト"
@@ -116,7 +121,7 @@ msgstr ""
 
 #: src/reference/reference/sbt-run.md:33
 msgid "Using run from a task"
-msgstr ""
+msgstr "タスクから run を使う場合の留意点"
 
 #: src/reference/reference/sbt-run.md:35
 msgid ""
@@ -125,6 +130,9 @@ msgid ""
 "described in the [Isolate plugin classpath](../recipes/plugin-isolation.md) "
 "recipe."
 msgstr ""
+"ツールやプラグインの作者は、run タスクを使ってタスクの機能を既存の CLI プログ"
+"ラムに委譲することもできる。これは[プラグイン・クラスパスの隔離](../recipes/"
+"plugin-isolation.md)レシピで解説されている便利なテクニックだ。"
 
 #: src/reference/reference/sbt-run.md:37
 msgid ""
@@ -132,6 +140,9 @@ msgid ""
 "`ClientJobParams` when `clientSide` is true, so the plugin should use "
 "`fgRun` or `fgRunMain` instead:"
 msgstr ""
+"sbt 2.x では、`clientSide` が true の場合、`run` と `runMain` は "
+"`ClientJobParams` を返してすぐに戻るため、プラグインでは代わりに `fgRun` か "
+"`fgRunMain` を使うべきだ:"
 
 #: src/reference/reference/sbt-run.md:40
 msgid "// BAD"
@@ -141,8 +152,12 @@ msgstr ""
 msgid "// does not work in sbt 2.x"
 msgstr ""
 
-#: src/reference/reference/sbt-run.md:44 src/reference/reference/sbt-run.md:50
+#: src/reference/reference/sbt-run.md:44 src/reference/reference/sbt-run.md:51
 msgid "s\" example.ExampleApp args\""
+msgstr ""
+
+#: src/reference/reference/sbt-run.md:47
+msgid "// GOOD"
 msgstr ""
 
 #~ msgid "`sbt` \\[_query_ / \\] `run` \\[_args_\\]"

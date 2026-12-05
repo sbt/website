@@ -74,15 +74,15 @@ msgid "\"coursier.cli.Coursier\""
 msgstr ""
 
 #: src/reference/recipes/plugin-isolation.md:41
-#, fuzzy
 msgid ""
 "Define a setting that represents the command-line argument and a dynamic "
 "task that calls `fgRun` task on the synthetic subproject. Unlike `run`, "
 "`fgRun` always runs on the sbt server and waits for the app to exit, even "
 "under sbtn."
 msgstr ""
-"定义一个表示命令行参数的设置，以及一个在合成子项目上调用 `run` 任务的动态任"
-"务。"
+"定义一个表示命令行参数的设置，以及一个在合成子项目上调用 `fgRun` 任务的动态任"
+"务。与 `run` 不同，即使通过 sbtn 运行，`fgRun` 也总是在 sbt server 上运行，并"
+"等待应用程序退出。"
 
 #: src/reference/recipes/plugin-isolation.md:44
 msgid ""
@@ -153,7 +153,6 @@ msgid ""
 msgstr ""
 
 #: src/reference/recipes/plugin-isolation.md:103
-#, fuzzy
 msgid ""
 "````admonish note\n"
 "If the command-line app calls `sys.exit(1)`, you have to fork the `fgRun`:\n"
@@ -164,12 +163,9 @@ msgid ""
 "````"
 msgstr ""
 "````admonish note\n"
-"如果命令行应用程序调用了 `sys.exit(1)`，则必须 fork `run`：\n"
+"如果命令行应用程序调用了 `sys.exit(1)`，则必须 fork `fgRun`：\n"
 "\n"
 "```scala\n"
-"// sbtn 的默认值\n"
-"clientSide := true,\n"
-"// 用于 sbt --server\n"
 "Compile / run / fork := true,\n"
 "```\n"
 "````"
