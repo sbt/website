@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: The Book of sbt\n"
-"POT-Creation-Date: 2025-10-11T04:17:27-04:00\n"
+"POT-Creation-Date: 2026-12-05T15:07:44-05:00\n"
 "PO-Revision-Date: 2024-10-30T03:50:36-04:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -20,19 +20,46 @@ msgid "Synopsis"
 msgstr "概要"
 
 #: src/reference/reference/sbt-run.md:7
-msgid "`sbt` \\[_query_ / \\] `run` \\[_args_\\]"
-msgstr "`sbt` \\[_query_ / \\] `run` \\[_args_\\]"
+msgid ""
+"`sbt` \\[_query_ / \\] `run` \\[_args_\\]<br> `sbt` \\[_query_ / \\] "
+"`runMain` \\[_args_\\]<br> `sbt` \\[_query_ / \\] `fgRun` \\[_args_\\]<br> "
+"`sbt` \\[_query_ / \\] `fgRunMain` \\[_args_\\]"
+msgstr ""
 
-#: src/reference/reference/sbt-run.md:9
+#: src/reference/reference/sbt-run.md:12
 msgid "Description"
 msgstr "描述"
 
-#: src/reference/reference/sbt-run.md:12
-msgid "The `run` task provides a means for running the user program."
-msgstr ""
-"`run` 任务提供运行用户程序的方式。"
+#: src/reference/reference/sbt-run.md:15
+#, fuzzy
+msgid "The run family of tasks provide meanss for running the user program."
+msgstr "`run` 任务提供运行用户程序的方式。"
 
-#: src/reference/reference/sbt-run.md:14
+#: src/reference/reference/sbt-run.md:17
+msgid "The `run` task runs user program, by default on client-side"
+msgstr ""
+
+#: src/reference/reference/sbt-run.md:18
+msgid ""
+"The `runMain` task runs using the main class specified as the first "
+"argument, by default on client-side"
+msgstr ""
+
+#: src/reference/reference/sbt-run.md:19
+msgid "The `fgRun` task runs user program on server-side"
+msgstr ""
+
+#: src/reference/reference/sbt-run.md:20
+msgid ""
+"The `runMain` task runs using the main class specified as the first "
+"argument, on server-side"
+msgstr ""
+
+#: src/reference/reference/sbt-run.md:22
+msgid "Client-side run"
+msgstr ""
+
+#: src/reference/reference/sbt-run.md:24
 msgid ""
 "In sbt 1.x and earlier, `run` task ran the user program in the same Java "
 "virtual machine (JVM) as the sbt server. sbt 2.x implements _client-side "
@@ -40,20 +67,15 @@ msgid ""
 "program, sends the information back to sbtn, and sbtn launches the user "
 "program in a fresh JVM."
 msgstr ""
-"在 sbt 1.x 及更早版本中，`run` 任务在与 sbt server 相同的 Java 虚拟机（JVM）中"
-"运行用户程序。sbt 2.x 实现了 _客户端 run_：`run` 任务创建包含程序的沙箱环境，"
-"将信息发回 sbtn，由 sbtn 在新的 JVM 中启动用户程序。"
+"在 sbt 1.x 及更早版本中，`run` 任务在与 sbt server 相同的 Java 虚拟机（JVM）"
+"中运行用户程序。sbt 2.x 实现了 _客户端 run_：`run` 任务创建包含程序的沙箱环"
+"境，将信息发回 sbtn，由 sbtn 在新的 JVM 中启动用户程序。"
 
-#: src/reference/reference/sbt-run.md:16
-msgid "Motivations"
-msgstr "动机"
-
-#: src/reference/reference/sbt-run.md:18
+#: src/reference/reference/sbt-run.md:26
 msgid "There are several motivations for the client-side run."
-msgstr ""
-"客户端 run 有若干动机。"
+msgstr "客户端 run 有若干动机。"
 
-#: src/reference/reference/sbt-run.md:20
+#: src/reference/reference/sbt-run.md:28
 msgid ""
 "**sys.exit support**. User code can call `sys.exit`, which normally shuts "
 "down the JVM. In sbt 1.x, we needed to trap these `sys.exit` calls to "
@@ -64,24 +86,61 @@ msgid ""
 msgstr ""
 "**sys.exit 支持**。用户代码可调用 `sys.exit`，通常会关闭 JVM。在 sbt 1.x 中，"
 "我们需使用 JDK SecurityManager 拦截这些 `sys.exit` 调用，以防 `run` 关闭 sbt "
-"会话；但 JDK 17 弃用 SecurityManager 后，TrapExit 在 sbt 1.6.0（2021）中被移除。"
-"由于客户端 run 在独立 JVM 中运行用户程序，因此可调用 `sys.exit`。"
+"会话；但 JDK 17 弃用 SecurityManager 后，TrapExit 在 sbt 1.6.0（2021）中被移"
+"除。由于客户端 run 在独立 JVM 中运行用户程序，因此可调用 `sys.exit`。"
 
-#: src/reference/reference/sbt-run.md:22
+#: src/reference/reference/sbt-run.md:30
 msgid ""
 "**Isolation**. User code can also start threads, or otherwise allocate "
 "resources that can be left running after the main method returns. Running "
 "user code in a separate JVM gives isolation between the sbt server and the "
 "user code."
 msgstr ""
-"**隔离**。用户代码也可启动线程或分配其他资源，这些可能在 main 方法返回后继续运行。"
-"在独立 JVM 中运行用户代码可在 sbt server 与用户代码之间提供隔离。"
+"**隔离**。用户代码也可启动线程或分配其他资源，这些可能在 main 方法返回后继续"
+"运行。在独立 JVM 中运行用户代码可在 sbt server 与用户代码之间提供隔离。"
 
-#: src/reference/reference/sbt-run.md:23
+#: src/reference/reference/sbt-run.md:31
 msgid ""
 "**sbt server availability**. Since the program will run outside of the sbt "
 "server, it can become available to the more requests by other clients, for "
 "example test or IDE integration."
 msgstr ""
-"**sbt server 可用性**。由于程序在 sbt server 外运行，sbt server 可更及时响应其他"
-"客户端的请求，例如测试或 IDE 集成。"
+"**sbt server 可用性**。由于程序在 sbt server 外运行，sbt server 可更及时响应"
+"其他客户端的请求，例如测试或 IDE 集成。"
+
+#: src/reference/reference/sbt-run.md:33
+msgid "Using run from a task"
+msgstr ""
+
+#: src/reference/reference/sbt-run.md:35
+msgid ""
+"Tooling and plugin authors can also use the run task to delegate the task "
+"functionality to an existing CLI program. This is a useful technique "
+"described in the [Isolate plugin classpath](../recipes/plugin-isolation.md) "
+"recipe."
+msgstr ""
+
+#: src/reference/reference/sbt-run.md:37
+msgid ""
+"Note that in sbt 2.x `run` and `runMain` return immediately with the "
+"`ClientJobParams` when `clientSide` is true, so the plugin should use "
+"`fgRun` or `fgRunMain` instead:"
+msgstr ""
+
+#: src/reference/reference/sbt-run.md:40
+msgid "// BAD"
+msgstr ""
+
+#: src/reference/reference/sbt-run.md:43
+msgid "// does not work in sbt 2.x"
+msgstr ""
+
+#: src/reference/reference/sbt-run.md:44 src/reference/reference/sbt-run.md:50
+msgid "s\" example.ExampleApp args\""
+msgstr ""
+
+#~ msgid "`sbt` \\[_query_ / \\] `run` \\[_args_\\]"
+#~ msgstr "`sbt` \\[_query_ / \\] `run` \\[_args_\\]"
+
+#~ msgid "Motivations"
+#~ msgstr "动机"

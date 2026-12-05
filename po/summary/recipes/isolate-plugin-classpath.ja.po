@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: The Book of sbt\n"
-"POT-Creation-Date: 2026-12-05T14:36:54-05:00\n"
+"POT-Creation-Date: 2026-12-05T15:07:41-05:00\n"
 "PO-Revision-Date: 2025-10-03 01:33-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -56,39 +56,38 @@ msgstr ""
 msgid "Define a synthetic subproject that wraps the command-line app:"
 msgstr "コマンドライン・アプリを呼び出す合成サブプロジェクトを定義する:"
 
-#: src/reference/recipes/plugin-isolation.md:23
+#: src/reference/recipes/plugin-isolation.md:31
 msgid "\"2.12.21\""
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:24
+#: src/reference/recipes/plugin-isolation.md:32
 msgid "\"io.get-coursier\""
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:24
+#: src/reference/recipes/plugin-isolation.md:32
 msgid "\"coursier-cli\""
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:24
+#: src/reference/recipes/plugin-isolation.md:32
 msgid "\"2.1.14\""
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:25
+#: src/reference/recipes/plugin-isolation.md:33
 msgid "\"coursier.cli.Coursier\""
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:26
-msgid "// applicable to sbt 2.x only"
-msgstr "// sbt 2.x のみに適用される"
-
-#: src/reference/recipes/plugin-isolation.md:33
+#: src/reference/recipes/plugin-isolation.md:41
+#, fuzzy
 msgid ""
 "Define a setting that represents the command-line argument and a dynamic "
-"task that calls `run` task on the synthetic subproject."
+"task that calls `fgRun` task on the synthetic subproject. Unlike `run`, "
+"`fgRun` always runs on the sbt server and waits for the app to exit, even "
+"under sbtn."
 msgstr ""
 "コマンドライン引数を表すセッティングと、合成サブプロジェクトの `run` タスクを"
 "呼び出す動的タスクを定義する。"
 
-#: src/reference/recipes/plugin-isolation.md:35
+#: src/reference/recipes/plugin-isolation.md:44
 msgid ""
 "````admonish example title=\"project/BootstrapPlugin.scala\"\n"
 "```scala\n"
@@ -111,19 +110,15 @@ msgid ""
 "  end autoImport\n"
 "  import autoImport.*\n"
 "\n"
-"  // ANCHOR: bootstrapCs\n"
 "  lazy val bootstrapCs = project\n"
 "    .settings(\n"
 "      scalaVersion := \"2.12.21\",\n"
 "      libraryDependencies += \"io.get-coursier\" %% \"coursier-cli\" % "
 "\"2.1.14\",\n"
 "      Compile / run / mainClass := Some(\"coursier.cli.Coursier\"),\n"
-"      // applicable to sbt 2.x only\n"
-"      clientSide := false,\n"
 "    )\n"
 "\n"
 "  override lazy val extraProjects = Vector(bootstrapCs)\n"
-"  // ANCHOR_END: bootstrapCs\n"
 "\n"
 "  override lazy val projectSettings = Vector(\n"
 "    packageBootstrapOutput := target.value / \"bootstrap\" / s\"$"
@@ -149,7 +144,7 @@ msgid ""
 "        val outVf: HashedVirtualFileRef = c.toVirtualFile(out.toPath())\n"
 "        IO.createDirectory(out.getParentFile())\n"
 "        // phase 3\n"
-"        (bootstrapCs / Compile / run)\n"
+"        (bootstrapCs / Compile / fgRun)\n"
 "          .toTask(args.mkString(\" \", \" \", \"\"))\n"
 "          .map(_ => outVf)\n"
 "      }).value\n"
@@ -160,15 +155,13 @@ msgid ""
 "````"
 msgstr ""
 
-#: src/reference/recipes/plugin-isolation.md:98
+#: src/reference/recipes/plugin-isolation.md:103
+#, fuzzy
 msgid ""
 "````admonish note\n"
-"If the command-line app calls `sys.exit(1)`, you have to fork the `run`:\n"
+"If the command-line app calls `sys.exit(1)`, you have to fork the `fgRun`:\n"
 "\n"
 "```scala\n"
-"// default for sbtn\n"
-"clientSide := true,\n"
-"// for sbt --server\n"
 "Compile / run / fork := true,\n"
 "```\n"
 "````"
@@ -185,6 +178,9 @@ msgstr ""
 "```\n"
 "````"
 
-#: src/reference/recipes/plugin-isolation.md:109
+#: src/reference/recipes/plugin-isolation.md:111
 msgid "Test"
 msgstr "テスト"
+
+#~ msgid "// applicable to sbt 2.x only"
+#~ msgstr "// sbt 2.x のみに適用される"
