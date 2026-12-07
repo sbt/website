@@ -19,6 +19,7 @@ const VersionList2 = [
   { v: "2.0.0" },
 ];
 const VersionList1 = [
+  { v: "1.13.2" },
   { v: "1.13.1" },
   { v: "1.13.0" },
   { v: "1.12.15" },
