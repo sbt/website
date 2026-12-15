@@ -38,9 +38,50 @@ proxy issues with ivy repositories.
 
 ### sbt Configuration
 
-sbt requires configuration in two places to make use of a proxy
-repository. The first is the `~/.sbt/repositories` file, and the second
-is the launcher script.
+The repository-list approach described below requires configuration in
+two places: the `~/.sbt/repositories` file and the launcher script. If
+you want to route selected repositories through mirrors while keeping
+the build's resolver list unchanged, see [Mirroring selected
+repositories with Coursier](#mirroring-selected-repositories-with-coursier).
+
+### Mirroring selected repositories with Coursier
+
+When sbt uses Coursier (the default since sbt 1.3.0), you can mirror
+selected repositories without changing the `resolvers` setting or its
+order. Coursier applies mirror rules to matching repositories during
+resolution.
+
+Create a `mirror.properties` file with a mapping such as:
+
+```
+central.from=https://repo1.maven.org/maven2
+central.to=https://nexus.example.com/repository/maven-central
+central.type=maven
+```
+
+The mirror name (`central` above) is arbitrary. The `.from` value can
+contain multiple repository URLs separated by semicolons. Use `maven` to
+match a Maven repository root, or `tree` to replace a URL prefix while
+preserving the rest of the path. In `mirror.properties`, the type defaults
+to `tree` if `.type` is omitted.
+
+Coursier reads `mirror.properties` from its default configuration directory.
+To select a file explicitly, set `COURSIER_MIRRORS` or the
+`coursier.mirrors` Java property:
+
+```
+COURSIER_MIRRORS=/path/to/mirror.properties sbt update
+```
+
+or pass the Java property to sbt:
+
+```
+sbt -Dcoursier.mirrors=/path/to/mirror.properties update
+```
+
+`COURSIER_EXTRA_MIRRORS` or `coursier.mirrors.extra` can point to an
+additional mirror file. See the [Coursier mirror documentation](https://get-coursier.io/upcoming/reference-mirrors/)
+for the complete format and configuration options.
 
 ### `~/.sbt/repositories`
 
