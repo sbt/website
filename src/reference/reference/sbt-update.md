@@ -245,6 +245,35 @@ macOS with the default global base directory, put this setting in
 credentials += Credentials(Path.userHome / ".sbt" / ".credentials")
 ```
 
+### Preemptive HTTP authentication
+
+By default, Coursier waits for an HTTP authentication challenge before sending
+repository credentials. Some repositories return `404 Not Found` to anonymous
+requests. For these repositories, add `preemptive=true` to the properties file
+loaded by `Credentials(file)`.
+
+```properties
+realm=Example Repository
+host=repo.example.org
+user=build-user
+password=example-password
+preemptive=true
+```
+
+The default is `preemptive=false`. Coursier sends credentials on the first
+request when exactly one opted-in credential matches the repository host.
+If multiple opted-in credentials match, Coursier waits for a challenge to
+identify the realm. For Ivy URL repositories, the artifact and metadata URLs
+must use the same scheme, host, and port. Coursier withholds these credentials
+on redirects to a different host.
+
+This setting applies to dependency resolution through Coursier, including
+plugin resolution after sbt starts. Launcher downloads and publishing use
+their own authentication behavior.
+
+For the corresponding CLI and API behavior, see
+[Coursier's documentation for repositories that don't ask for credentials](https://get-coursier.io/docs/other-credentials#repositories-that-dont-ask-for-credentials).
+
 ### Exclude Transitive Dependencies
 
 In certain cases a transitive dependency should be excluded from
