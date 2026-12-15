@@ -208,6 +208,52 @@ To use the local repository, but not the Maven Central repository:
 externalResolvers := Resolver.combineDefaultResolvers(resolvers.value.toVector, mavenCentral = false)
 ```
 
+`Resolver.combineDefaultResolvers(userResolvers, mavenCentral)` returns the
+default local Ivy resolver first, followed by `userResolvers`. It appends the
+default Maven Central resolver when `mavenCentral` is `true`. Setting the flag
+to `false` omits that default entry; it does not remove Maven Central if it is
+already in `userResolvers`. In the example above, the local Ivy resolver and
+the build's `resolvers` are retained, while the default Maven Central
+resolver is omitted.
+
+The local Ivy repository is usually `~/.ivy2/local`, where sbt's `publishLocal`
+publishes artifacts. The local Maven repository, usually `~/.m2/repository`, is
+separate; add `Resolver.mavenLocal` to `resolvers` to use it. sbt's `publishM2`
+publishes there. See [publishing](sbt-publish.md) for details.
+
+#### Resolver scopes for sbt plugins
+
+`project/plugins.sbt` configures the meta-build, which resolves sbt plugins and
+other build-definition dependencies. `build.sbt` configures the main build's
+project dependencies. Resolver settings in one build do not automatically
+configure the other.
+
+The meta-build also uses `sbtResolvers` when resolving sbt plugin dependencies.
+Its defaults can include Maven Central even when `externalResolvers` excludes
+it. The default `sbtResolvers` list differs between sbt 1.x and 2.x; in sbt 1.x
+it also includes the sbt plugin and Typesafe release repositories. Configure it
+explicitly when you need to replace those defaults. For example, to use the
+custom `resolvers` list for both kinds of meta-build dependencies, configure
+both settings in `project/plugins.sbt`:
+
+```scala
+resolvers += "company" at "https://repo.example.org/maven"
+externalResolvers := Resolver.combineDefaultResolvers(resolvers.value.toVector, mavenCentral = false)
+sbtResolvers := resolvers.value
+```
+
+The main build can use the meta-build's resolver list by setting
+`includePluginResolvers := true` in `build.sbt`. This setting defaults to
+`false`; when enabled, it adds the meta-build's resolvers to the main build's
+resolver list. It does not change how the meta-build resolves plugins. The main
+build must also configure its own `externalResolvers` if Maven Central should be
+excluded there.
+
+```scala
+externalResolvers := Resolver.combineDefaultResolvers(resolvers.value.toVector, mavenCentral = false)
+includePluginResolvers := true
+```
+
 #### Override all resolvers for all builds
 
 The repositories used to retrieve sbt, Scala, plugins, and application
