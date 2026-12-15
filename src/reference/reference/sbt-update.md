@@ -258,6 +258,22 @@ excludeDependencies ++= Seq(
 )
 ```
 
+For a Scala dependency, the transitive artifact ID includes the Scala
+binary version used to publish it, for example `library_2.13` or
+`library_3`. sbt does not add that suffix automatically to the module
+name passed to `ExclusionRule` or `exclude`, so use the exact artifact ID:
+
+```scala
+excludeDependencies += ExclusionRule("com.example", "library_2.13")
+
+libraryDependencies +=
+  ("com.example" %% "some-scala-library" % "1.0.0")
+    .exclude("com.example", "library_2.13")
+```
+
+Use project-level `excludeDependencies` when the exclusion should apply
+throughout the dependency graph rather than only to one `ModuleID`.
+
 To exclude certain transitive dependencies of a dependency, use the
 `excludeAll` or `exclude` methods. The `exclude` method should be used
 when a pom will be published for the project. It requires the
