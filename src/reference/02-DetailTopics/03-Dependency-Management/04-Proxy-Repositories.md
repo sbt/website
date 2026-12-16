@@ -38,9 +38,63 @@ proxy issues with ivy repositories.
 
 ### sbt Configuration
 
-sbt requires configuration in two places to make use of a proxy
-repository. The first is the `~/.sbt/repositories` file, and the second
-is the launcher script.
+The repository-list approach described below requires configuration in
+two places: the `~/.sbt/repositories` file and the launcher script. If
+you want to route selected repositories through mirrors while keeping
+the build's resolver list unchanged, see [Mirroring selected
+repositories with Coursier](#mirroring-selected-repositories-with-coursier).
+
+### Mirroring selected repositories with Coursier
+
+Coursier applies mirror rules to matching repositories during resolution.
+This lets you route selected repositories through mirrors without changing
+the `resolvers` setting.
+
+Create a `mirror.properties` file with a mapping such as:
+
+```
+central.from=https://repo1.maven.org/maven2
+central.to=https://nexus.example.com/repository/maven-central
+central.type=maven
+```
+
+The mirror name (`central` above) is arbitrary. The `.from` value can
+contain multiple repository URLs separated by semicolons. Use `maven` to
+match a Maven repository root, or `tree` to replace a URL prefix while
+preserving the rest of the path. In `mirror.properties`, the type defaults
+to `tree` if `.type` is omitted.
+
+By default, Coursier looks for `mirror.properties` in its platform-specific
+configuration and preference directories:
+
+- Linux: `~/.config/coursier` (or `$XDG_CONFIG_HOME/coursier` if
+  `XDG_CONFIG_HOME` is set)
+- macOS: `~/Library/Application Support/Coursier` and
+  `~/Library/Preferences/Coursier`
+- Windows: `%APPDATA%\Coursier\config`
+
+See the [`ProjectDirectories` path table in the directories-jvm
+documentation](https://github.com/dirs-dev/directories-jvm#projectdirectories)
+for how these paths are derived. Set `COURSIER_CONFIG_DIR` to use a
+different configuration directory when running sbt.
+
+To select a specific mirror file, set `COURSIER_MIRRORS`:
+
+```
+COURSIER_MIRRORS=/path/to/mirror.properties sbt update
+```
+
+To add another mirror file, set `COURSIER_EXTRA_MIRRORS`:
+
+```
+COURSIER_EXTRA_MIRRORS=/path/to/extra-mirrors.properties sbt update
+```
+
+Coursier's Java property names are not recognized by sbt's shaded copy.
+Its relocated property names are internal and may change, so use the
+environment variables above when invoking sbt. See the
+[Coursier mirror documentation](https://get-coursier.io/upcoming/reference-mirrors/)
+for the complete format and configuration options.
 
 ### `~/.sbt/repositories`
 
