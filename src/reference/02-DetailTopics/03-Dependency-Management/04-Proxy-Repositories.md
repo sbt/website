@@ -46,10 +46,9 @@ repositories with Coursier](#mirroring-selected-repositories-with-coursier).
 
 ### Mirroring selected repositories with Coursier
 
-When sbt uses Coursier (the default since sbt 1.3.0), you can mirror
-selected repositories without changing the `resolvers` setting or its
-order. Coursier applies mirror rules to matching repositories during
-resolution.
+Coursier applies mirror rules to matching repositories during resolution.
+This lets you route selected repositories through mirrors without changing
+the `resolvers` setting.
 
 Create a `mirror.properties` file with a mapping such as:
 
@@ -65,22 +64,36 @@ match a Maven repository root, or `tree` to replace a URL prefix while
 preserving the rest of the path. In `mirror.properties`, the type defaults
 to `tree` if `.type` is omitted.
 
-Coursier reads `mirror.properties` from its default configuration directory.
-To select a file explicitly, set `COURSIER_MIRRORS` or the
-`coursier.mirrors` Java property:
+By default, Coursier looks for `mirror.properties` in its platform-specific
+configuration and preference directories:
+
+- Linux: `~/.config/coursier` (or `$XDG_CONFIG_HOME/coursier` if
+  `XDG_CONFIG_HOME` is set)
+- macOS: `~/Library/Application Support/Coursier` and
+  `~/Library/Preferences/Coursier`
+- Windows: `%APPDATA%\Coursier\config`
+
+See the [`ProjectDirectories` path table in the directories-jvm
+documentation](https://github.com/dirs-dev/directories-jvm#projectdirectories)
+for how these paths are derived. Set `COURSIER_CONFIG_DIR` to use a
+different configuration directory when running sbt.
+
+To select a specific mirror file, set `COURSIER_MIRRORS`:
 
 ```
 COURSIER_MIRRORS=/path/to/mirror.properties sbt update
 ```
 
-or pass the Java property to sbt:
+To add another mirror file, set `COURSIER_EXTRA_MIRRORS`:
 
 ```
-sbt -Dcoursier.mirrors=/path/to/mirror.properties update
+COURSIER_EXTRA_MIRRORS=/path/to/extra-mirrors.properties sbt update
 ```
 
-`COURSIER_EXTRA_MIRRORS` or `coursier.mirrors.extra` can point to an
-additional mirror file. See the [Coursier mirror documentation](https://get-coursier.io/upcoming/reference-mirrors/)
+Coursier's Java property names are not recognized by sbt's shaded copy.
+Its relocated property names are internal and may change, so use the
+environment variables above when invoking sbt. See the
+[Coursier mirror documentation](https://get-coursier.io/upcoming/reference-mirrors/)
 for the complete format and configuration options.
 
 ### `~/.sbt/repositories`
