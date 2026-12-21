@@ -1,7 +1,8 @@
-const sbtVersion = "2.1.3";
+const sbtVersion = "2.1.4";
 const scala3ExampleVersion = "3.9.0";
 const releasesBase = "https://github.com/sbt/sbt/releases/download";
 const VersionList2 = [
+  { v: "2.1.4" },
   { v: "2.1.3" },
   { v: "2.1.2" },
   { v: "2.1.1" },
